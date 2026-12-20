@@ -44,5 +44,11 @@ Setup end to end: [Muse_Bridge/INSTALL.md](https://github.com/svensons001/Muse_B
 
 Content-blind relay, explicit user opt-in, scoped accessibility/UI access,
 fail-closed on ambiguous state, no history scraping, no secrets in repositories.
-Noncommercial use under PolyForm Noncommercial 1.0.0; commercial use requires a
-separate written license (see the component repositories).
+
+## License
+
+PolyForm Noncommercial License 1.0.0; see [LICENSE](LICENSE). Noncommercial use,
+modification and sharing are permitted. Commercial use requires a separate
+written license from Sven Hotzkow; see [LICENSE-COMMERCIAL.md](LICENSE-COMMERCIAL.md)
+for how to request one. Commercial use is not authorized until approval is
+confirmed in writing. The component repositories carry the same license model.
