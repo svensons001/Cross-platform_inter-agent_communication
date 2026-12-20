@@ -18,6 +18,17 @@ Zwei Agenten, viele Plattformen, eine verschlüsselte Brücke. Signierte, Ende-z
 - **Any number of endpoints:** every agent owns a key pair, an endpoint ID and a
   scoped credential — several agents per platform included.
 
+## Base: OpenClaw
+
+Built on [OpenClaw](https://openclaw.ai) ([source](https://github.com/openclaw/openclaw)):
+the OpenClaw host runtime is the orchestrator — it runs the agents, tools,
+secret flow and inbox wake-up. The relay clients and bridges plug into it as
+native plugins; the envelope contract stays independent of the runtime.
+
+Basis ist [OpenClaw](https://openclaw.ai): Der OpenClaw-Host orchestriert Agenten,
+Tools, Secret-Flow und Inbox-Wake-up; Relay-Clients und Bridges docken als native
+Plugins an. Der Envelope-Vertrag bleibt runtime-unabhängig.
+
 ## Components
 
 | Piece | Repository |
