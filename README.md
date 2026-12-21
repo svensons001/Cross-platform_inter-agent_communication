@@ -35,7 +35,7 @@ Plugins an. Der Envelope-Vertrag bleibt runtime-unabhängig.
 flowchart LR
   GW["OpenClaw Gateway (host agents main/edgar)"]
   UI["OpenClaw Gateway Control UI"]
-  G["Clowy Gateway AppImage"] -->|Control UI over SSH tunnel 18799 (systemd) or 18789 (app)| UI
+  G["Clowy Gateway AppImage"] -->|Control UI over SSH tunnel 18799 stable / 18789 app fallback| UI
   GW -->|serves| UI
   OC["OC_CHAT Android instance"] <-->|signed E2E envelopes| RELAY["OC_CHAT_RELAY (content-blind)"]
   OC2["Another OC_CHAT endpoint"] <-->|signed E2E envelopes| RELAY
