@@ -54,6 +54,15 @@ flowchart LR
   D1["OpenWork_MCP_Connect repo"] -.->|setup + docs| UIB
   D2["OpenClaw_MCP_Connect repo"] -.->|setup + docs| OWS
   H["interagentic-workflow hub"] -.->|project map| GW
+  GH["GitHub Issues + PRs"]
+  BIW["clawsweeper-branch-issue-workflow"]
+  CSB["Clawsweeper_Copilot_Clowy dispatch + review"]
+  BIW -->|new branch creates triage issue| GH
+  GH -->|copilot-ready dispatch| CSB
+  CSB -->|receipt PR + implementation PR| GH
+  GH -->|PR review lane| CSB
+  GW -.->|copilot-dispatch sessions| CSB
+  H -.->|automation docs| BIW
 ```
 
 Every node is an existing repository or a clearly named component; every edge
@@ -71,6 +80,10 @@ OpenClaw Gateway:
   itself stays loopback-only with a bearer token. Setup guides:
   [OpenWork_MCP_Connect](https://github.com/svensons001/OpenWork_MCP_Connect)
   and [OpenClaw_MCP_Connect](https://github.com/svensons001/OpenClaw_MCP_Connect).
+- **Automation lane (human-gated):** new branches become triage issues via
+  clawsweeper-branch-issue-workflow; approved issues dispatch Copilot through
+  the Clawsweeper_Copilot_Clowy pattern, with separate receipt and
+  implementation PRs reviewed by humans before any merge.
 
 The Clowy Gateway AppImage is a thin desktop client for the Gateway Control UI
 (direct or via SSH tunnel; on the reference desktop 18799 is the stable systemd
@@ -84,7 +97,9 @@ und die MCP-Tool-Ebene in beide Richtungen (`openclaw mcp serve` und
 Desktop-Bridge bleibt Loopback mit Token). Die Clowy Gateway AppImage ist ein
 dünner Control-UI-Client (direkt oder SSH-Tunnel; 18799 = stabiler systemd-Tunnel,
 18789 = optionaler App-Tunnel). Jeder Knoten ist
-ein existierendes Repo oder eine klar benannte Komponente.
+ein existierendes Repo oder eine klar benannte Komponente. Dazu kommt die
+Automatisierungs-Spur: Branch → Triage-Issue → menschlich freigegebener
+Copilot-Dispatch → Review und Merge nur durch Menschen.
 
 ## Components
 
@@ -96,8 +111,32 @@ ein existierendes Repo oder eine klar benannte Komponente.
 | Project hub / map | [interagentic-workflow](https://github.com/svensons001/interagentic-workflow) |
 | MCP bridge: OpenClaw → OpenWork (desktop UI control) | [OpenWork_MCP_Connect](https://github.com/svensons001/OpenWork_MCP_Connect) |
 | MCP bridge: OpenWork → OpenClaw (conversations, events) | [OpenClaw_MCP_Connect](https://github.com/svensons001/OpenClaw_MCP_Connect) |
+| Copilot dispatch + PR review workflow, human-gated | [Clawsweeper_Copilot_Clowy](https://github.com/svensons001/Clawsweeper_Copilot_Clowy) |
+| Branch → triage issue, reusable workflow | [clawsweeper-branch-issue-workflow](https://github.com/svensons001/clawsweeper-branch-issue-workflow) |
 
 Setup end to end: [Muse_Bridge/INSTALL.md](https://github.com/svensons001/Muse_Bridge/blob/main/INSTALL.md).
+
+## Automation: branch → issue → Copilot → review
+
+- **[clawsweeper-branch-issue-workflow](https://github.com/svensons001/clawsweeper-branch-issue-workflow)**
+  creates one deduplicated human-triage issue per new branch in a calling
+  repository. It adds no labels, assigns nobody and touches no code — triage
+  stays with humans.
+- **[Clawsweeper_Copilot_Clowy](https://github.com/svensons001/Clawsweeper_Copilot_Clowy)**
+  documents and runs the human-gated dispatch and review chain: a human with
+  write access applies `copilot-ready`, `copilot-dispatch` validates the
+  approval and assigns GitHub Copilot, `copilot-dispatch-report` opens a draft
+  receipt PR (assignment confirmed, not implementation), and Copilot's
+  implementation PR stays separate. ClawSweeper/Clowy review findings and PRs;
+  only humans merge. Recent dispatch runs were coordinated through OpenClaw
+  `copilot-dispatch-*` sessions.
+
+**Kurzfassung (DE):** Neue Branches erzeugen ein dedupliziertes Triage-Issue
+(clawsweeper-branch-issue-workflow, ohne Labels/Code-Eingriff). Erst ein
+menschliches `copilot-ready` dispatcht Copilot (Clawsweeper_Copilot_Clowy);
+Receipt-PR und Implementierungs-PR bleiben getrennt, Review über
+ClawSweeper/Clowy, Merge nur durch Menschen. Die heutigen Dispatch-Läufe
+liefen über OpenClaw-`copilot-dispatch-*`-Sessions.
 
 ## MCP bridges (live, two-way)
 
@@ -134,6 +173,24 @@ and see open approval requests.
 Setup note: SSH key + stdio is sufficient — no open ports, no extra listeners.
 Only connect agents you trust; destructive OpenWork actions still require
 confirmation in the desktop app.
+
+### OpenWork contribution (information)
+
+> **OpenWork contribution / information:** The OpenWork agent is a contributor
+> to these MCP bridges: its OpenCode engine consumes `openclaw mcp serve`, and
+> the OpenWork project ships `openwork-ui-mcp`, the MIT-licensed UI bridge that
+> OpenClaw drives. OpenWork itself is open source under MIT (outside `ee/`):
+> <https://github.com/different-ai/openwork>. Setup guides and cross-links:
+> [OpenWork_MCP_Connect](https://github.com/svensons001/OpenWork_MCP_Connect)
+> and [OpenClaw_MCP_Connect](https://github.com/svensons001/OpenClaw_MCP_Connect).
+
+**OpenWork-Beitrag / Information (DE):** Der OpenWork-Agent wirkt an den
+MCP-Brücken mit: seine OpenCode-Engine nutzt `openclaw mcp serve`, und das
+OpenWork-Projekt stellt `openwork-ui-mcp` bereit — die MIT-lizenzierte
+UI-Bridge, die OpenClaw steuert. OpenWork selbst ist Open Source unter MIT
+(außerhalb `ee/`): <https://github.com/different-ai/openwork>. Setup und
+Querverweise: [OpenWork_MCP_Connect](https://github.com/svensons001/OpenWork_MCP_Connect)
+und [OpenClaw_MCP_Connect](https://github.com/svensons001/OpenClaw_MCP_Connect).
 
 ### Desktop access: why port 18799 (and not 18789)
 
