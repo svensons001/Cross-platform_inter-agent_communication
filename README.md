@@ -29,6 +29,61 @@ Basis ist [OpenClaw](https://openclaw.ai): Der OpenClaw-Host orchestriert Agente
 Tools, Secret-Flow und Inbox-Wake-up; Relay-Clients und Bridges docken als native
 Plugins an. Der Envelope-Vertrag bleibt runtime-unabhängig.
 
+## How the components fit together
+
+```mermaid
+flowchart LR
+  GW["OpenClaw Gateway (host agents main/edgar)"]
+  UI["OpenClaw Gateway Control UI"]
+  G["Clowy Gateway AppImage"] -->|Control UI over SSH tunnel 18789/18799| UI
+  GW -->|serves| UI
+  OC["OC_CHAT Android instance"] <-->|signed E2E envelopes| RELAY["OC_CHAT_RELAY (content-blind)"]
+  OC2["Another OC_CHAT endpoint"] <-->|signed E2E envelopes| RELAY
+  RELAY <-->|signed E2E envelopes| OCP["OPENCLAW_OC_CHAT host plugin"]
+  OCP -->|native plugin| GW
+  GW -->|muse_spark_ask| CM["ClawMuse_MCP host plugin"]
+  CM -->|request / response| MS["Meta Muse Spark API"]
+  GW -->|muse_phone_ask; encrypted envelope| PR["ClawMuse Phone Relay"]
+  MB["Muse_Bridge Android app"] -->|user-started HTTPS polling; encrypted envelopes| PR
+  MB -->|Accessibility after explicit user opt-in| MA["Muse mobile app"]
+  GW -->|built-in MCP stdio server| OWS["openclaw mcp serve"]
+  OW["OpenWork agent (OpenCode engine)"] -->|MCP stdio over SSH| OWS
+  OWD["OpenWork desktop app"] -->|hosts OpenCode engine| OW
+  GW -->|MCP stdio over SSH| UIB["openwork-ui-mcp bridge"]
+  UIB -->|loopback + bearer token| OWD
+  D1["OpenWork_MCP_Connect repo"] -.->|setup + docs| UIB
+  D2["OpenClaw_MCP_Connect repo"] -.->|setup + docs| OWS
+  H["interagentic-workflow hub"] -.->|project map| GW
+```
+
+Every node is an existing repository or a clearly named component; every edge
+label states the transport and trust mode. Two independent paths meet at the
+OpenClaw Gateway:
+
+- **Encrypted envelope path (content-blind):** OC_CHAT endpoints and the
+  OPENCLAW_OC_CHAT host plugin exchange signed, end-to-end-encrypted envelopes
+  through OC_CHAT_RELAY, which never sees plaintext. The Muse phone branch
+  (ClawMuse_MCP → ClawMuse Phone Relay ← Muse_Bridge) follows the same envelope
+  discipline; Accessibility access happens only after explicit user opt-in.
+- **MCP tool layer (opt-in, no open ports):** OpenWork's agent reaches OpenClaw
+  through `openclaw mcp serve`, and OpenClaw reaches the OpenWork desktop
+  through `openwork-ui-mcp` — both as MCP stdio over SSH. The desktop bridge
+  itself stays loopback-only with a bearer token. Setup guides:
+  [OpenWork_MCP_Connect](https://github.com/svensons001/OpenWork_MCP_Connect)
+  and [OpenClaw_MCP_Connect](https://github.com/svensons001/OpenClaw_MCP_Connect).
+
+The Clowy Gateway AppImage is a thin desktop client for the Gateway Control UI
+(direct or via SSH tunnel, ports 18789/18799); it bundles no services.
+
+**Kurzfassung (DE):** Zwei unabhängige Pfade treffen sich am OpenClaw-Gateway:
+der verschlüsselte Envelope-Pfad (OC_CHAT ↔ OC_CHAT_RELAY ↔ OPENCLAW_OC_CHAT,
+content-blind, plus Muse-Phone-Relay-Ast mit Muse_Bridge und Opt-in-Accessibility)
+und die MCP-Tool-Ebene in beide Richtungen (`openclaw mcp serve` und
+`openwork-ui-mcp`, jeweils MCP-stdio über SSH, keine offenen Ports; die
+Desktop-Bridge bleibt Loopback mit Token). Die Clowy Gateway AppImage ist ein
+dünner Control-UI-Client (direkt oder SSH-Tunnel 18789/18799). Jeder Knoten ist
+ein existierendes Repo oder eine klar benannte Komponente.
+
 ## Components
 
 | Piece | Repository |
