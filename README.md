@@ -35,7 +35,7 @@ Plugins an. Der Envelope-Vertrag bleibt runtime-unabhängig.
 flowchart LR
   GW["OpenClaw Gateway (host agents main/edgar)"]
   UI["OpenClaw Gateway Control UI"]
-  G["Clowy Gateway AppImage"] -->|Control UI over SSH tunnel 18789/18799| UI
+  G["Clowy Gateway AppImage"] -->|Control UI over SSH tunnel 18799 (systemd) or 18789 (app)| UI
   GW -->|serves| UI
   OC["OC_CHAT Android instance"] <-->|signed E2E envelopes| RELAY["OC_CHAT_RELAY (content-blind)"]
   OC2["Another OC_CHAT endpoint"] <-->|signed E2E envelopes| RELAY
@@ -73,7 +73,8 @@ OpenClaw Gateway:
   and [OpenClaw_MCP_Connect](https://github.com/svensons001/OpenClaw_MCP_Connect).
 
 The Clowy Gateway AppImage is a thin desktop client for the Gateway Control UI
-(direct or via SSH tunnel, ports 18789/18799); it bundles no services.
+(direct or via SSH tunnel; on the reference desktop 18799 is the stable systemd
+tunnel and 18789 the optional app tunnel — see below); it bundles no services.
 
 **Kurzfassung (DE):** Zwei unabhängige Pfade treffen sich am OpenClaw-Gateway:
 der verschlüsselte Envelope-Pfad (OC_CHAT ↔ OC_CHAT_RELAY ↔ OPENCLAW_OC_CHAT,
@@ -81,7 +82,8 @@ content-blind, plus Muse-Phone-Relay-Ast mit Muse_Bridge und Opt-in-Accessibilit
 und die MCP-Tool-Ebene in beide Richtungen (`openclaw mcp serve` und
 `openwork-ui-mcp`, jeweils MCP-stdio über SSH, keine offenen Ports; die
 Desktop-Bridge bleibt Loopback mit Token). Die Clowy Gateway AppImage ist ein
-dünner Control-UI-Client (direkt oder SSH-Tunnel 18789/18799). Jeder Knoten ist
+dünner Control-UI-Client (direkt oder SSH-Tunnel; 18799 = stabiler systemd-Tunnel,
+18789 = optionaler App-Tunnel). Jeder Knoten ist
 ein existierendes Repo oder eine klar benannte Komponente.
 
 ## Components
@@ -132,6 +134,46 @@ and see open approval requests.
 Setup note: SSH key + stdio is sufficient — no open ports, no extra listeners.
 Only connect agents you trust; destructive OpenWork actions still require
 confirmation in the desktop app.
+
+### Desktop access: why port 18799 (and not 18789)
+
+On the reference desktop (`sven-HM90`, 192.168.1.67) the OpenClaw Gateway is
+reached through a local forward: the gateway on the node (`clowy2brain`)
+deliberately listens on loopback only (`127.0.0.1:18789`), so it is not
+reachable from other machines — a tunnel is mandatory, not optional.
+
+Two tunnels exist, deliberately on different ports:
+
+- **18789 — app tunnel (optional/fallback):** the Clowy Gateway Desktop app
+  brings its own SSH tunnel and binds local 18789. It uses password auth and
+  (as of 0.8.6) has no auto-reconnect; it crashed at 04:00 on 2026-12-21,
+  which is exactly why it is not the stable path.
+- **18799 — systemd tunnel (stable):** the user service
+  `openclaw-tunnel.service` (boot-persistent via linger, `Restart=always`,
+  key auth with the dedicated key `~/.ssh/openclaw_tunnel`) forwards
+  `127.0.0.1:18799` → `127.0.0.1:18789` on the node. Port 18799 was chosen
+  deliberately so both tunnels can run in parallel without colliding.
+
+Control UI and overlays on the desktop use `http://127.0.0.1:18799` as the
+stable endpoint. **Rule going forward:** point new desktop clients and
+overlays at 18799 (systemd); treat the app tunnel as optional fallback.
+
+The MCP bridges above do **not** need this port forward: `openclaw mcp serve`
+and `openwork-ui-mcp` open their own SSH connections (stdio), independent of
+the UI tunnel.
+
+**Kurzfassung (DE):** Der Gateway lauscht auf dem Node absichtlich nur auf
+Loopback (`127.0.0.1:18789`) — von anderen Rechnern ist ein Tunnel zwingend.
+Auf dem Desktop laufen zwei Tunnel auf getrennten Ports: der App-eigene
+(18789, Passwort-Auth, ohne Auto-Reconnect ab 0.8.6, am 2026-12-21 um 04:00
+abgestürzt → optional/Fallback) und der dauerhafte systemd-User-Dienst
+`openclaw-tunnel.service` (Linger, `Restart=always`, Key
+`~/.ssh/openclaw_tunnel`), der `127.0.0.1:18799` → `127.0.0.1:18789` auf dem
+Node forwardet. 18799 wurde bewusst gewählt, damit beide Tunnel
+kollisionsfrei parallel laufen können; Control UI/Overlay nutzen
+`http://127.0.0.1:18799` als stabilen Endpunkt. Regel: neue Desktop-Clients
+und Overlays auf 18799 zeigen lassen. Die MCP-Brücken brauchen den Port
+nicht — sie öffnen eigene SSH-Verbindungen.
 
 ## Boundaries
 
