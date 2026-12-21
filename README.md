@@ -239,8 +239,20 @@ fail-closed on ambiguous state, no history scraping, no secrets in repositories.
 
 ## License
 
-PolyForm Noncommercial License 1.0.0; see [LICENSE](LICENSE). Noncommercial use,
-modification and sharing are permitted. Commercial use requires a separate
-written license from Sven Hotzkow; see [LICENSE-COMMERCIAL.md](LICENSE-COMMERCIAL.md)
-for how to request one. Commercial use is not authorized until approval is
-confirmed in writing. The component repositories carry the same license model.
+Dual-licensed — choose either:
+
+- [PolyForm Noncommercial License 1.0.0](LICENSE) — free for noncommercial use;
+  commercial use requires separate permission from the copyright holder.
+- [MIT License](LICENSE-MIT) — permissive alternative.
+
+For PolyForm-based commercial use, a [separate commercial agreement](LICENSE-COMMERCIAL.md)
+is available; commercial use is not authorized until approval is confirmed in
+writing. The component repositories carry the same license model.
+
+Copyright (c) 2026 Sven Hotzkow. Dependencies retain their own licenses.
+
+**Lizenz (DE):** Dual-lizenziert — wahlweise [PolyForm Noncommercial 1.0.0](LICENSE)
+(nicht-kommerziell frei; kommerzielle Nutzung nur mit schriftlicher Genehmigung,
+siehe [LICENSE-COMMERCIAL.md](LICENSE-COMMERCIAL.md)) oder [MIT](LICENSE-MIT).
+Copyright (c) 2026 Sven Hotzkow. Abhängigkeiten behalten ihre eigenen Lizenzen;
+die Komponenten-Repos folgen demselben Lizenzmodell.
