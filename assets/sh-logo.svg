@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 108 108">
+  <!-- SH personal logo — same design language as Muse_Bridge muse_bridge_logo.xml:
+       dark circle #171723, coral symbol #FF736A, cream block letters #FFF4E8.
+       Letters S/H replace M/B on the identical type grid (stems 5, bars 4,
+       cap height 18, y 68-86, span x 29-78); S left (x29-50), H right (x57-78).
+       Symbol and circle unchanged. -->
+  <path fill="#171723" d="M54,0 A54,54 0,1 1,54 108 A54,54 0,1 1,54 0 Z"/>
+  <path fill="#FF736A" d="M43,61 C32,58 26,50 26,40 C26,29 33,22 43,19 L39,35 L50,31 L54,18 C63,22 67,31 64,41 C62,49 56,54 50,57 L50,64 Z M66,55 C74,51 77,43 74,35 L83,31 C88,42 85,53 76,60 Z"/>
+  <path fill="#FFF4E8" fill-rule="evenOdd" d="M50,68 L29,68 L29,79 L45,79 L45,82 L29,82 L29,86 L50,86 L50,75 L34,75 L34,72 L50,72 Z M57,68 L62,68 L62,74.5 L73,74.5 L73,68 L78,68 L78,86 L73,86 L73,79.5 L62,79.5 L62,86 L57,86 Z"/>
+</svg>
