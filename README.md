@@ -76,6 +76,16 @@ flowchart LR
   hub["interagentic-workflow hub"] -.->|project map| gw
   gw -.->|copilot-dispatch sessions| csb
   hub -.->|automation docs| biw
+  subgraph lab["agent-lab VM 101 - sanitized Compose stacks"]
+    lc["Caddy TLS proxy"] --> nr2["Node-RED"]
+    lc --> n82["n8n"]
+    lc --> df2["Dify"]
+    lc --> ow2["OpenWebUI"]
+    lc --> al2["AnythingLLM"]
+    lc --> fg2["FastGPT"]
+  end
+  lab -->|OpenAI-compatible LLM + embedding| op2["Ollama allowlist proxy .33"]
+  lab -.->|read-only states API| ha2["Home Assistant .4"]
 ```
 
 Every node is an existing repository or a clearly named component; every edge
@@ -93,6 +103,10 @@ OpenClaw Gateway:
   itself stays loopback-only with a bearer token. Setup guides:
   [OpenWork_MCP_Connect](https://github.com/svensons001/OpenWork_MCP_Connect)
   and [OpenClaw_MCP_Connect](https://github.com/svensons001/OpenClaw_MCP_Connect).
+- **Agent-lab lane (lab VM 101):** six self-hosted agent stacks behind one Caddy
+  TLS proxy; the stacks consume an allowlist-restricted Ollama proxy for LLM and
+  embedding calls and reach Home Assistant read-only. Compose configs are
+  published sanitized in [agent-lab](https://github.com/svensons001/agent-lab).
 - **Automation lane (human-gated):** new branches become triage issues via
   clawsweeper-branch-issue-workflow; approved issues dispatch Copilot through
   the Clawsweeper_Copilot_Clowy pattern, with separate receipt and
@@ -116,12 +130,15 @@ tunnel and 18789 the optional app tunnel — see below); it bundles no services.
 | MCP bridge — OpenWork → OpenClaw conversations + events | [OpenClaw_MCP_Connect](https://github.com/svensons001/OpenClaw_MCP_Connect) |
 | Copilot dispatch + PR review workflow, human-gated | [Clawsweeper_Copilot_Clowy](https://github.com/svensons001/Clawsweeper_Copilot_Clowy) |
 | Branch → triage issue, reusable workflow | [clawsweeper-branch-issue-workflow](https://github.com/svensons001/clawsweeper-branch-issue-workflow) |
+| Agent-lab test platform — six self-hosted agent stacks, sanitized Compose | [agent-lab](https://github.com/svensons001/agent-lab) |
+
+**Agent-lab** is a lab VM running six self-hosted agent platforms (Node-RED, n8n, Dify, OpenWebUI, AnythingLLM, FastGPT) behind one Caddy TLS proxy; every stack passed trigger + readback acceptance with a local LLM, and the published Compose files are sanitized — placeholders instead of credentials.
 
 Setup end to end: [Muse_Bridge/INSTALL.md](https://github.com/svensons001/Muse_Bridge/blob/main/INSTALL.md).
 
 Test-device note: the Muse app on the Redmi Note 9 Pro is Muse (from Meta) 21.0.0.12.138, sideloaded from `Muse+from+Meta_21.0.0.12.138_APKPure.apk` (APKPure).
 
-**DE:** Die Tabelle ordnet jede Komponente ihrem Repo zu — Envelope-Vertrag + Relay, Host-Plugin, Referenz-Client (spricht mit der Muse mobile app), Projekt-Hub, beide MCP-Brücken und die beiden menschlich gesteuerten Automatisierungs-Workflows. Der komplette Setup-Weg steht in [Muse_Bridge/INSTALL.md](https://github.com/svensons001/Muse_Bridge/blob/main/INSTALL.md). Testgerät-Notiz: Die Muse-App auf dem Redmi Note 9 Pro ist Muse (from Meta) 21.0.0.12.138, sideloaded aus `Muse+from+Meta_21.0.0.12.138_APKPure.apk` (APKPure).
+**DE:** Die Tabelle ordnet jede Komponente ihrem Repo zu — Envelope-Vertrag + Relay, Host-Plugin, Referenz-Client (spricht mit der Muse mobile app), Projekt-Hub, beide MCP-Brücken, die beiden menschlich gesteuerten Automatisierungs-Workflows und die Labor-Plattform agent-lab. agent-lab ist eine Labor-VM mit sechs selbst gehosteten Plattform-Stacks hinter einem Caddy-TLS-Proxy; alle Stacks sind per Trigger + Readback mit lokalem LLM abgenommen, die veröffentlichten Compose-Dateien sind entschärft (nur Platzhalter statt Zugangsdaten). Der komplette Setup-Weg steht in [Muse_Bridge/INSTALL.md](https://github.com/svensons001/Muse_Bridge/blob/main/INSTALL.md). Testgerät-Notiz: Die Muse-App auf dem Redmi Note 9 Pro ist Muse (from Meta) 21.0.0.12.138, sideloaded aus `Muse+from+Meta_21.0.0.12.138_APKPure.apk` (APKPure).
 
 ## Automation lane
 
