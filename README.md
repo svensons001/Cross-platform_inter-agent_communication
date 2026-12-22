@@ -12,9 +12,9 @@ Part of · Teil von [Sven-Hotzkow](https://github.com/Sven-Hotzkow)
 
 Many agents, many platforms, one encrypted bridge. Signed, end-to-end-encrypted envelopes pass through a content-blind relay; each platform adds only a client and a lawful, opt-in hand for its local agent. Pair a new endpoint and it joins the team. No plaintext in the middle, no silent automation. Fail-closed by design. Zero trust between worlds. The current picture also includes the OpenClaw Gateway API and two-way MCP bridges to OpenWork (`openclaw mcp serve` and the `openwork-ui-mcp` UI bridge) — MCP stdio over SSH, no open ports.
 
-**Works over mobile data:** the phone bridge (Muse_Bridge on the Redmi Note 9 Pro) needs no WLAN/LAN and no USB — it polls the relay over HTTPS through the public tunnel. Re-verified on 2026-12-22: ~25 s roundtrip with the reply „Empfangen, Code 0238.", while the phone was not even attached via ADB.
+**Works over mobile data:** the phone bridge (Muse_Bridge on the Redmi Note 9 Pro) needs no WLAN/LAN and no USB — it polls the relay over HTTPS through the public tunnel. Re-verified on 2026-12-22: ~25 s roundtrip with the reply „Empfangen, Code 0238.", while the phone was not even attached via ADB. Muse_Bridge is the companion app on the phone: it talks to the Muse mobile app (the mobile assistant) through an accessibility bridge after explicit user opt-in and carries Muse into the encrypted envelope network.
 
-**DE:** Viele Agenten, viele Plattformen, eine verschlüsselte Brücke. Signierte, Ende-zu-Ende-verschlüsselte Umschläge laufen durch einen Relay, der den Inhalt nicht sieht; jede Plattform steuert nur einen Client und eine legale, vom Nutzer freigegebene „Hand“ für ihren lokalen Agenten bei. Ein neues Endpoint pairen — und es gehört zum Team. Kein Klartext in der Mitte, keine stille Automation. Fail-closed by design. Zero Trust zwischen den Welten. Zum Bild gehören inzwischen auch die OpenClaw-Gateway-API und zwei MCP-Brücken zu OpenWork in beide Richtungen (`openclaw mcp serve` und die `openwork-ui-mcp`-UI-Bridge) — MCP-stdio über SSH, keine offenen Ports. Die Handy-Brücke funktioniert auch über mobiles Internet: kein WLAN/LAN, kein USB — HTTPS-Polling durch den öffentlichen Tunnel; am 2026-12-22 erneut gemessen: ~25 s Roundtrip, Antwort „Empfangen, Code 0238.", Gerät nicht einmal per ADB angeschlossen.
+**DE:** Viele Agenten, viele Plattformen, eine verschlüsselte Brücke. Signierte, Ende-zu-Ende-verschlüsselte Umschläge laufen durch einen Relay, der den Inhalt nicht sieht; jede Plattform steuert nur einen Client und eine legale, vom Nutzer freigegebene „Hand“ für ihren lokalen Agenten bei. Ein neues Endpoint pairen — und es gehört zum Team. Kein Klartext in der Mitte, keine stille Automation. Fail-closed by design. Zero Trust zwischen den Welten. Zum Bild gehören inzwischen auch die OpenClaw-Gateway-API und zwei MCP-Brücken zu OpenWork in beide Richtungen (`openclaw mcp serve` und die `openwork-ui-mcp`-UI-Bridge) — MCP-stdio über SSH, keine offenen Ports. Die Handy-Brücke funktioniert auch über mobiles Internet: kein WLAN/LAN, kein USB — HTTPS-Polling durch den öffentlichen Tunnel; am 2026-12-22 erneut gemessen: ~25 s Roundtrip, Antwort „Empfangen, Code 0238.", Gerät nicht einmal per ADB angeschlossen. Muse_Bridge ist die Companion-App auf dem Handy: Sie spricht mit der Muse mobile app (dem mobilen Assistenten) über eine Accessibility-Brücke nach explizitem Nutzer-Opt-in und trägt Muse in das verschlüsselte Envelope-Netz.
 
 **Contents:** [Many agents](#many-agents-one-conversation) · [Base](#base-openclaw) · [Architecture](#architecture) · [Components](#components) · [Automation](#automation-lane) · [MCP bridges](#mcp-bridges-live-two-way) · [Boundaries](#boundaries) · [License](#license)
 
@@ -110,7 +110,7 @@ tunnel and 18789 the optional app tunnel — see below); it bundles no services.
 | --- | --- |
 | Encrypted envelope contract + relay | [OC_CHAT_RELAY](https://github.com/svensons001/OC_CHAT_RELAY) |
 | Host plugin — pairing, ask, inbox wake | [ClawMuse_MCP](https://github.com/svensons001/ClawMuse_MCP) |
-| Reference client — closed-app bridge | [Muse_Bridge](https://github.com/svensons001/Muse_Bridge) |
+| Reference client — communicates with the Muse mobile app (mobile assistant); accessibility after explicit opt-in | [Muse_Bridge](https://github.com/svensons001/Muse_Bridge) |
 | Project hub / map | [interagentic-workflow](https://github.com/svensons001/interagentic-workflow) |
 | MCP bridge — OpenClaw → OpenWork desktop UI control | [OpenWork_MCP_Connect](https://github.com/svensons001/OpenWork_MCP_Connect) |
 | MCP bridge — OpenWork → OpenClaw conversations + events | [OpenClaw_MCP_Connect](https://github.com/svensons001/OpenClaw_MCP_Connect) |
@@ -119,7 +119,7 @@ tunnel and 18789 the optional app tunnel — see below); it bundles no services.
 
 Setup end to end: [Muse_Bridge/INSTALL.md](https://github.com/svensons001/Muse_Bridge/blob/main/INSTALL.md).
 
-**DE:** Die Tabelle ordnet jede Komponente ihrem Repo zu — Envelope-Vertrag + Relay, Host-Plugin, Referenz-Client, Projekt-Hub, beide MCP-Brücken und die beiden menschlich gesteuerten Automatisierungs-Workflows. Der komplette Setup-Weg steht in [Muse_Bridge/INSTALL.md](https://github.com/svensons001/Muse_Bridge/blob/main/INSTALL.md).
+**DE:** Die Tabelle ordnet jede Komponente ihrem Repo zu — Envelope-Vertrag + Relay, Host-Plugin, Referenz-Client (spricht mit der Muse mobile app), Projekt-Hub, beide MCP-Brücken und die beiden menschlich gesteuerten Automatisierungs-Workflows. Der komplette Setup-Weg steht in [Muse_Bridge/INSTALL.md](https://github.com/svensons001/Muse_Bridge/blob/main/INSTALL.md).
 
 ## Automation lane
 
