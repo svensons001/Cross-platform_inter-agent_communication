@@ -6,12 +6,15 @@
 [![License: PolyForm NC 1.0.0 + MIT](https://img.shields.io/badge/license-PolyForm%20NC%201.0.0%20%2B%20MIT-blue)](#license)
 [![MCP bridges: live](https://img.shields.io/badge/MCP%20bridges-live-brightgreen)](#mcp-bridges-live-two-way)
 [![Envelopes: signed + E2E encrypted](https://img.shields.io/badge/envelopes-signed%20%2B%20E2E%20encrypted-orange)](#architecture)
+[![Phone bridge: mobile-data ready](https://img.shields.io/badge/phone%20bridge-mobile--data%20ready-blueviolet)](#architecture)
 
 Part of · Teil von [Sven-Hotzkow](https://github.com/Sven-Hotzkow)
 
 Two agents, many platforms, one encrypted bridge. Signed, end-to-end-encrypted envelopes pass through a content-blind relay; each platform adds only a client and a lawful, opt-in hand for its local agent. Pair a new endpoint and it joins the team. No plaintext in the middle, no silent automation. Fail-closed by design. Zero trust between worlds. The current picture also includes the OpenClaw Gateway API and two-way MCP bridges to OpenWork (`openclaw mcp serve` and the `openwork-ui-mcp` UI bridge) — MCP stdio over SSH, no open ports.
 
-**DE:** Zwei Agenten, viele Plattformen, eine verschlüsselte Brücke. Signierte, Ende-zu-Ende-verschlüsselte Umschläge laufen durch einen Relay, der den Inhalt nicht sieht; jede Plattform steuert nur einen Client und eine legale, vom Nutzer freigegebene „Hand“ für ihren lokalen Agenten bei. Ein neues Endpoint pairen — und es gehört zum Team. Kein Klartext in der Mitte, keine stille Automation. Fail-closed by design. Zero Trust zwischen den Welten. Zum Bild gehören inzwischen auch die OpenClaw-Gateway-API und zwei MCP-Brücken zu OpenWork in beide Richtungen (`openclaw mcp serve` und die `openwork-ui-mcp`-UI-Bridge) — MCP-stdio über SSH, keine offenen Ports.
+**Works over mobile data:** the phone bridge (Muse_Bridge on the Redmi Note 9 Pro) needs no WLAN/LAN and no USB — it polls the relay over HTTPS through the public tunnel. Re-verified on 2026-12-22: ~25 s roundtrip with the reply „Empfangen, Code 0238.", while the phone was not even attached via ADB.
+
+**DE:** Zwei Agenten, viele Plattformen, eine verschlüsselte Brücke. Signierte, Ende-zu-Ende-verschlüsselte Umschläge laufen durch einen Relay, der den Inhalt nicht sieht; jede Plattform steuert nur einen Client und eine legale, vom Nutzer freigegebene „Hand“ für ihren lokalen Agenten bei. Ein neues Endpoint pairen — und es gehört zum Team. Kein Klartext in der Mitte, keine stille Automation. Fail-closed by design. Zero Trust zwischen den Welten. Zum Bild gehören inzwischen auch die OpenClaw-Gateway-API und zwei MCP-Brücken zu OpenWork in beide Richtungen (`openclaw mcp serve` und die `openwork-ui-mcp`-UI-Bridge) — MCP-stdio über SSH, keine offenen Ports. Die Handy-Brücke funktioniert auch über mobiles Internet: kein WLAN/LAN, kein USB — HTTPS-Polling durch den öffentlichen Tunnel; am 2026-12-22 erneut gemessen: ~25 s Roundtrip, Antwort „Empfangen, Code 0238.", Gerät nicht einmal per ADB angeschlossen.
 
 **Contents:** [Many agents](#many-agents-one-conversation) · [Base](#base-openclaw) · [Architecture](#architecture) · [Components](#components) · [Automation](#automation-lane) · [MCP bridges](#mcp-bridges-live-two-way) · [Boundaries](#boundaries) · [License](#license)
 
