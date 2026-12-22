@@ -119,7 +119,9 @@ tunnel and 18789 the optional app tunnel — see below); it bundles no services.
 
 Setup end to end: [Muse_Bridge/INSTALL.md](https://github.com/svensons001/Muse_Bridge/blob/main/INSTALL.md).
 
-**DE:** Die Tabelle ordnet jede Komponente ihrem Repo zu — Envelope-Vertrag + Relay, Host-Plugin, Referenz-Client (spricht mit der Muse mobile app), Projekt-Hub, beide MCP-Brücken und die beiden menschlich gesteuerten Automatisierungs-Workflows. Der komplette Setup-Weg steht in [Muse_Bridge/INSTALL.md](https://github.com/svensons001/Muse_Bridge/blob/main/INSTALL.md).
+Test-device note: the Muse app on the Redmi Note 9 Pro is Muse (from Meta) 21.0.0.12.138, sideloaded from `Muse+from+Meta_21.0.0.12.138_APKPure.apk` (APKPure).
+
+**DE:** Die Tabelle ordnet jede Komponente ihrem Repo zu — Envelope-Vertrag + Relay, Host-Plugin, Referenz-Client (spricht mit der Muse mobile app), Projekt-Hub, beide MCP-Brücken und die beiden menschlich gesteuerten Automatisierungs-Workflows. Der komplette Setup-Weg steht in [Muse_Bridge/INSTALL.md](https://github.com/svensons001/Muse_Bridge/blob/main/INSTALL.md). Testgerät-Notiz: Die Muse-App auf dem Redmi Note 9 Pro ist Muse (from Meta) 21.0.0.12.138, sideloaded aus `Muse+from+Meta_21.0.0.12.138_APKPure.apk` (APKPure).
 
 ## Automation lane
 
