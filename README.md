@@ -16,7 +16,7 @@ Many agents, many platforms, one encrypted bridge. Signed, end-to-end-encrypted 
 
 **DE:** Viele Agenten, viele Plattformen, eine verschlüsselte Brücke. Signierte, Ende-zu-Ende-verschlüsselte Umschläge laufen durch einen Relay, der den Inhalt nicht sieht; jede Plattform steuert nur einen Client und eine legale, vom Nutzer freigegebene „Hand“ für ihren lokalen Agenten bei. Ein neues Endpoint pairen — und es gehört zum Team. Kein Klartext in der Mitte, keine stille Automation. Fail-closed by design. Zero Trust zwischen den Welten. Zum Bild gehören inzwischen auch die OpenClaw-Gateway-API und zwei MCP-Brücken zu OpenWork in beide Richtungen (`openclaw mcp serve` und die `openwork-ui-mcp`-UI-Bridge) — MCP-stdio über SSH, keine offenen Ports. Die Handy-Brücke funktioniert auch über mobiles Internet: kein WLAN/LAN, kein USB — HTTPS-Polling durch den öffentlichen Tunnel; am 2026-12-22 erneut gemessen: ~25 s Roundtrip, Antwort „Empfangen, Code 0238.", Gerät nicht einmal per ADB angeschlossen. Muse_Bridge ist die Companion-App auf dem Handy: Sie spricht mit der Muse mobile app (dem mobilen Assistenten) über eine Accessibility-Brücke nach explizitem Nutzer-Opt-in und trägt Muse in das verschlüsselte Envelope-Netz.
 
-**Contents:** [Many agents](#many-agents-one-conversation) · [Base](#base-openclaw) · [Architecture](#architecture) · [Components](#components) · [Automation](#automation-lane) · [MCP bridges](#mcp-bridges-live-two-way) · [Boundaries](#boundaries) · [License](#license)
+**Contents:** [Many agents](#many-agents-one-conversation) · [Base](#base-openclaw) · [Architecture](#architecture) · [Components](#components) · [Automation](#automation-lane) · [MCP bridges](#mcp-bridges-live-two-way) · [Boundaries](#boundaries) · [Docs](#docs) · [License](#license)
 
 ## Many agents, one conversation
 
@@ -223,6 +223,14 @@ the UI tunnel.
 - No history scraping; no secrets in repositories.
 
 **DE:** Inhaltsblinder Relay, explizites Nutzer-Opt-in für jede „Hand“, scoped Accessibility-/UI-Zugriff, fail-closed bei uneindeutigem Zustand, keine stille Automation, kein History-Scraping, keine Secrets in Repos.
+
+## Docs
+
+- [Open API survey 2026-12-22](docs/research/agent-platforms-open-api-2026-12-22.md) — which agent/automation platforms expose open APIs with trigger + readback.
+- [Hosting plan P1–P5](docs/hosting/agent-platforms-hosting-plan-2026-12-22.md) — lab VM 101 rollout: compose stacks, TLS, DNS, acceptance readbacks.
+- Sanitized compose stacks: [svensons001/agent-lab](https://github.com/svensons001/agent-lab).
+
+**DE:** Recherche offener Plattform-APIs (Trigger + Readback) und der Hosting-Plan P1–P5 der Labor-VM 101 (Stacks, TLS, DNS, Abnahme-Readbacks) liegen unter `docs/`; die entschärften Compose-Stacks im Repo [agent-lab](https://github.com/svensons001/agent-lab).
 
 ## License
 
