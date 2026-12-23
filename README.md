@@ -8,6 +8,9 @@
 [![Envelopes: signed + E2E encrypted](https://img.shields.io/badge/envelopes-signed%20%2B%20E2E%20encrypted-orange)](#architecture)
 [![Phone bridge: mobile-data ready](https://img.shields.io/badge/phone%20bridge-mobile--data%20ready-blueviolet)](#architecture)
 
+📖 **Clowy's Learning** — the training journey behind this project: [docs/clowy-learning.md](docs/clowy-learning.md)
+📖 **Clowy's Learning** — die Ausbildungsgeschichte hinter diesem Projekt: [docs/clowy-learning.md](docs/clowy-learning.md)
+
 Part of · Teil von [Sven-Hotzkow](https://github.com/Sven-Hotzkow)
 
 Many agents, many platforms, one encrypted bridge. Signed, end-to-end-encrypted envelopes pass through a content-blind relay; each platform adds only a client and a lawful, opt-in hand for its local agent. Pair a new endpoint and it joins the team. No plaintext in the middle, no silent automation. Fail-closed by design. Zero trust between worlds. The current picture also includes the OpenClaw Gateway API and two-way MCP bridges to OpenWork (`openclaw mcp serve` and the `openwork-ui-mcp` UI bridge) — MCP stdio over SSH, no open ports.
@@ -245,9 +248,10 @@ the UI tunnel.
 
 - [Open API survey 2026-12-22](docs/research/agent-platforms-open-api-2026-12-22.md) — which agent/automation platforms expose open APIs with trigger + readback.
 - [Hosting plan P1–P5](docs/hosting/agent-platforms-hosting-plan-2026-12-22.md) — lab VM 101 rollout: compose stacks, TLS, DNS, acceptance readbacks.
+- [Clowy's Learning](docs/clowy-learning.md) — the assistant's training journey on this project, with a complete source-cited learnings ledger.
 - Sanitized compose stacks: [svensons001/agent-lab](https://github.com/svensons001/agent-lab).
 
-**DE:** Recherche offener Plattform-APIs (Trigger + Readback) und der Hosting-Plan P1–P5 der Labor-VM 101 (Stacks, TLS, DNS, Abnahme-Readbacks) liegen unter `docs/`; die entschärften Compose-Stacks im Repo [agent-lab](https://github.com/svensons001/agent-lab).
+**DE:** Recherche offener Plattform-APIs (Trigger + Readback) und der Hosting-Plan P1–P5 der Labor-VM 101 (Stacks, TLS, DNS, Abnahme-Readbacks) liegen unter `docs/`; die entschärften Compose-Stacks im Repo [agent-lab](https://github.com/svensons001/agent-lab); die Ausbildungsgeschichte des Assistenten samt Learnings-Ledger unter [Clowy's Learning](docs/clowy-learning.md).
 
 ## License
 
