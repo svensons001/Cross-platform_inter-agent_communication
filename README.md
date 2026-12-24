@@ -13,7 +13,7 @@
 
 Part of · Teil von [Sven-Hotzkow](https://github.com/Sven-Hotzkow)
 
-Many agents, many platforms, one encrypted bridge. Signed, end-to-end-encrypted envelopes pass through a content-blind relay; each platform adds only a client and a lawful, opt-in hand for its local agent. Pair a new endpoint and it joins the team. No plaintext in the middle, no silent automation. Fail-closed by design. Zero trust between worlds. The current picture also includes the OpenClaw Gateway API and two-way MCP bridges to OpenWork (`openclaw mcp serve` and the `openwork-ui-mcp` UI bridge) — MCP stdio over SSH, no open ports.
+Many agents, many platforms, one encrypted bridge. Signed, end-to-end-encrypted envelopes pass through a content-blind relay; each platform adds only a client and a lawful, opt-in hand for its local agent. Pair a new endpoint and it joins the team. No plaintext in the middle, no silent automation. Fail-closed by design. Zero trust between worlds. The current picture also includes the OpenClaw Gateway API, two-way MCP bridges to OpenWork (`openclaw mcp serve` and the `openwork-ui-mcp` UI bridge) — MCP stdio over SSH, no open ports — and a local, human-gated LMMS production lane.
 
 **Works over mobile data:** the phone bridge (Muse_Bridge on the Redmi Note 9 Pro) needs no WLAN/LAN and no USB — it polls the relay over HTTPS through the public tunnel. Re-verified on 2026-12-22: ~25 s roundtrip with the reply „Empfangen, Code 0238.", while the phone was not even attached via ADB. Muse_Bridge is the companion app on the phone: it talks to the Muse mobile app (the mobile assistant) through an accessibility bridge after explicit user opt-in and carries Muse into the encrypted envelope network.
 
@@ -89,6 +89,12 @@ flowchart LR
   end
   lab -->|OpenAI-compatible LLM + embedding| op2["Ollama allowlist proxy .33"]
   lab -.->|read-only states API| ha2["Home Assistant .4"]
+  subgraph PROD["Music production lane - local, human-gated"]
+    gen[".mmp generator (seeded, host .33)"] -->|docker-local render| lr["lmms-render container (lmms-render repo)"]
+    lr -->|raw wav| mp["Master pass numpy/ffmpeg"]
+  end
+  n82 -->|workflow empire-lmms-mistral| gen
+  op2 -.->|mistral:7b - local creative node| n82
 ```
 
 Every node is an existing repository or a clearly named component; every edge
@@ -114,12 +120,16 @@ OpenClaw Gateway:
   clawsweeper-branch-issue-workflow; approved issues dispatch Copilot through
   the Clawsweeper_Copilot_Clowy pattern, with separate receipt and
   implementation PRs reviewed by humans before any merge.
+- **Production lane (local, human-gated):** n8n workflows on the lab VM drive
+  the seeded .mmp generator and the [lmms-render](https://github.com/svensons001/lmms-render)
+  Docker stack on the host; a local mistral:7b via the Ollama allowlist proxy
+  supplies creative parameters; outputs stay on the NAS until a human approves.
 
 The Clowy Gateway AppImage is a thin desktop client for the Gateway Control UI
 (direct or via SSH tunnel; on the reference desktop 18799 is the stable systemd
 tunnel and 18789 the optional app tunnel — see below); it bundles no services.
 
-**DE:** Zwei unabhängige Pfade treffen sich am OpenClaw-Gateway: der verschlüsselte Envelope-Pfad (OC_CHAT ↔ OC_CHAT_RELAY ↔ OPENCLAW_OC_CHAT, content-blind, plus Muse-Phone-Relay-Ast mit Muse_Bridge und Opt-in-Accessibility) und die MCP-Tool-Ebene in beide Richtungen (`openclaw mcp serve` und `openwork-ui-mcp`, jeweils MCP-stdio über SSH, keine offenen Ports; die Desktop-Bridge bleibt Loopback mit Token). Die Clowy Gateway AppImage ist ein dünner Control-UI-Client (direkt oder SSH-Tunnel; 18799 = stabiler systemd-Tunnel, 18789 = optionaler App-Tunnel) und bündelt keine Dienste. Jeder Knoten ist ein existierendes Repo oder eine klar benannte Komponente. Dazu die Automatisierungs-Spur: Branch → Triage-Issue → menschlich freigegebener Copilot-Dispatch → Review und Merge nur durch Menschen.
+**DE:** Zwei unabhängige Pfade treffen sich am OpenClaw-Gateway: der verschlüsselte Envelope-Pfad (OC_CHAT ↔ OC_CHAT_RELAY ↔ OPENCLAW_OC_CHAT, content-blind, plus Muse-Phone-Relay-Ast mit Muse_Bridge und Opt-in-Accessibility) und die MCP-Tool-Ebene in beide Richtungen (`openclaw mcp serve` und `openwork-ui-mcp`, jeweils MCP-stdio über SSH, keine offenen Ports; die Desktop-Bridge bleibt Loopback mit Token). Die Clowy Gateway AppImage ist ein dünner Control-UI-Client (direkt oder SSH-Tunnel; 18799 = stabiler systemd-Tunnel, 18789 = optionaler App-Tunnel) und bündelt keine Dienste. Jeder Knoten ist ein existierendes Repo oder eine klar benannte Komponente. Dazu die Automatisierungs-Spur: Branch → Triage-Issue → menschlich freigegebener Copilot-Dispatch → Review und Merge nur durch Menschen. Dazu die Produktions-Spur (lokal, menschlich freigegeben): n8n-Workflows auf der Labor-VM treiben den seed-basierten .mmp-Generator und den lmms-render-Docker-Stack auf dem Host; ein lokales mistral:7b über den Ollama-Allowlist-Proxy liefert kreative Parameter; Ausgaben bleiben auf der NAS, bis ein Mensch freigibt.
 
 ## Components
 
@@ -134,6 +144,7 @@ tunnel and 18789 the optional app tunnel — see below); it bundles no services.
 | Copilot dispatch + PR review workflow, human-gated | [Clawsweeper_Copilot_Clowy](https://github.com/svensons001/Clawsweeper_Copilot_Clowy) |
 | Branch → triage issue, reusable workflow | [clawsweeper-branch-issue-workflow](https://github.com/svensons001/clawsweeper-branch-issue-workflow) |
 | Agent-lab test platform — six self-hosted agent stacks, sanitized Compose | [agent-lab](https://github.com/svensons001/agent-lab) |
+| Headless LMMS rendering stack (Docker) | [lmms-render](https://github.com/svensons001/lmms-render) |
 
 **Agent-lab** is a lab VM running six self-hosted agent platforms (Node-RED, n8n, Dify, OpenWebUI, AnythingLLM, FastGPT) behind one Caddy TLS proxy; every stack passed trigger + readback acceptance with a local LLM, and the published Compose files are sanitized — placeholders instead of credentials.
 
