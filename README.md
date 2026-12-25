@@ -3,7 +3,7 @@
 
 # Cross-platform inter-agent communication
 
-[![License: PolyForm NC 1.0.0 + MIT](https://img.shields.io/badge/license-PolyForm%20NC%201.0.0%20%2B%20MIT-blue)](#license)
+MIT License - Copyright (c) 2026 Sven Hotzkow
 [![MCP bridges: live](https://img.shields.io/badge/MCP%20bridges-live-brightgreen)](#mcp-bridges-live-two-way)
 [![Envelopes: signed + E2E encrypted](https://img.shields.io/badge/envelopes-signed%20%2B%20E2E%20encrypted-orange)](#architecture)
 [![Phone bridge: mobile-data ready](https://img.shields.io/badge/phone%20bridge-mobile--data%20ready-blueviolet)](#architecture)
@@ -211,7 +211,7 @@ confirmation in the desktop app.
 
 > **OpenWork contribution / information:** The OpenWork agent is a contributor
 > to these MCP bridges: its OpenCode engine consumes `openclaw mcp serve`, and
-> the OpenWork project ships `openwork-ui-mcp`, the MIT-licensed UI bridge that
+MIT License - Copyright (c) 2026 Sven Hotzkow
 > OpenClaw drives. OpenWork itself is open source under MIT (outside `ee/`):
 > <https://github.com/different-ai/openwork>. Setup guides and cross-links:
 > [OpenWork_MCP_Connect](https://github.com/svensons001/OpenWork_MCP_Connect)
@@ -244,7 +244,7 @@ The MCP bridges above do **not** need this port forward: `openclaw mcp serve`
 and `openwork-ui-mcp` open their own SSH connections (stdio), independent of
 the UI tunnel.
 
-**DE:** Die MCP-Brücken verbinden OpenClaw und [OpenWork](https://github.com/different-ai/openwork) in beide Richtungen, jeweils als MCP-stdio über SSH — ein SSH-Key reicht, keine offenen Ports; die Desktop-Bridge bleibt Loopback mit Bearer-Token, live verifiziert am 2026-12-21 (Linux-Desktop + Linux-Gateway). Der OpenWork-Agent wirkt mit: seine OpenCode-Engine nutzt `openclaw mcp serve`, das OpenWork-Projekt stellt die MIT-lizenzierte UI-Bridge `openwork-ui-mcp` bereit; OpenWork selbst ist Open Source unter MIT (außerhalb `ee/`): <https://github.com/different-ai/openwork>. Desktop-Zugang: Der Gateway lauscht auf dem Node absichtlich nur auf Loopback (`127.0.0.1:18789`) — von anderen Rechnern ist ein Tunnel zwingend. Zwei Tunnel auf getrennten Ports: der App-eigene (18789, Passwort-Auth, ohne Auto-Reconnect ab 0.8.6, am 2026-12-21 um 04:00 abgestürzt → optional/Fallback) und der dauerhafte systemd-User-Dienst `openclaw-tunnel.service` (Linger, `Restart=always`, Key `~/.ssh/openclaw_tunnel`), der `127.0.0.1:18799` → `127.0.0.1:18789` auf dem Node forwardet. 18799 wurde bewusst gewählt, damit beide Tunnel kollisionsfrei parallel laufen; Control UI/Overlays nutzen `http://127.0.0.1:18799` als stabilen Endpunkt. Regel: neue Desktop-Clients und Overlays auf 18799 zeigen lassen. Die MCP-Brücken brauchen den Port nicht — sie öffnen eigene SSH-Verbindungen. Destruktive OpenWork-Aktionen bleiben bestätigungspflichtig in der Desktop-App.
+MIT License - Copyright (c) 2026 Sven Hotzkow
 
 ## Boundaries
 
@@ -268,19 +268,19 @@ the UI tunnel.
 
 Dual-licensed — choose either:
 
-- [PolyForm Noncommercial License 1.0.0](LICENSE) (`LICENSE`) — free for
+MIT License - Copyright (c) 2026 Sven Hotzkow
   noncommercial use; commercial use requires separate permission from the
   copyright holder.
-- [MIT License](LICENSE-MIT) (`LICENSE-MIT`) — permissive alternative.
+MIT License - Copyright (c) 2026 Sven Hotzkow
 
-For PolyForm-based commercial use, a [separate commercial agreement](LICENSE-COMMERCIAL.md)
+MIT License - Copyright (c) 2026 Sven Hotzkow
 (`LICENSE-COMMERCIAL.md`) is available; commercial use is not authorized until
 approval is confirmed in writing. The component repositories carry the same
 license model.
 
 Copyright (c) 2026 Sven Hotzkow. Dependencies retain their own licenses.
 
-**DE:** Dual-lizenziert — wahlweise [PolyForm Noncommercial 1.0.0](LICENSE) (`LICENSE`, nicht-kommerziell frei; kommerzielle Nutzung nur mit schriftlicher Genehmigung, siehe [LICENSE-COMMERCIAL.md](LICENSE-COMMERCIAL.md)) oder [MIT](LICENSE-MIT) (`LICENSE-MIT`). Copyright (c) 2026 Sven Hotzkow. Abhängigkeiten behalten ihre eigenen Lizenzen; die Komponenten-Repos folgen demselben Lizenzmodell.
+MIT License - Copyright (c) 2026 Sven Hotzkow
 
 ---
 
