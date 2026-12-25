@@ -266,22 +266,7 @@ MIT License - Copyright (c) 2026 Sven Hotzkow
 
 ## License
 
-Dual-licensed — choose either:
-
-MIT License - Copyright (c) 2026 Sven Hotzkow
-  noncommercial use; commercial use requires separate permission from the
-  copyright holder.
 MIT License - Copyright (c) 2026 Sven Hotzkow
 
-MIT License - Copyright (c) 2026 Sven Hotzkow
-(`LICENSE-COMMERCIAL.md`) is available; commercial use is not authorized until
-approval is confirmed in writing. The component repositories carry the same
-license model.
+See [LICENSE](LICENSE) for the full text.
 
-Copyright (c) 2026 Sven Hotzkow. Dependencies retain their own licenses.
-
-MIT License - Copyright (c) 2026 Sven Hotzkow
-
----
-
-Part of · Teil von [Sven-Hotzkow](https://github.com/Sven-Hotzkow) — personal project space · persönlicher Projektraum.
