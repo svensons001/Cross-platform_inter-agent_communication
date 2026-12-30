@@ -135,7 +135,11 @@ tunnel and 18789 the optional app tunnel — see below); it bundles no services.
 
 ## ClawCode
 
-The cowork space behind this projects automation: the three workflows below - branch triage, Copilot dispatch and the dispatch report - live in **ClawCode**, together with the working agreement the agents follow, so tooling and rules stay in one place.
+The cowork space behind the automation in this repository: branch triage, Copilot dispatch and the dispatch report live in **ClawCode**, together with the working agreement the agents follow, so tooling and rules stay in one place.
+
+- Repository: https://github.com/svensons001/ClawCode
+
+**DE:** ClawCode ist der Cowork-Arbeitsplatz hinter der Automatisierung in diesem Repository: die drei Workflows fuer Branch-Triage, Copilot-Dispatch und den Dispatch-Report liegen dort - zusammen mit den Arbeitsregeln der Agenten.
 
 ## Components
 
