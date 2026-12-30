@@ -63,6 +63,7 @@ flowchart LR
   subgraph AUTO["Automation lane - human-gated"]
     biw["clawsweeper-branch-issue-workflow"] -->|new branch creates triage issue| gh["GitHub Issues + PRs"]
     gh -.->|copilot-ready label| ccd
+    csb["Clawsweeper_Copilot_Clowy dispatch + review"]
     csb -->|receipt PR + implementation PR| gh
     gh -->|PR review lane| csb
   end
