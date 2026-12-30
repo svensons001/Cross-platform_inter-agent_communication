@@ -65,6 +65,8 @@ flowchart LR
     gh -->|copilot-ready dispatch| csb["Clawsweeper_Copilot_Clowy dispatch + review"]
     csb -->|receipt PR + implementation PR| gh
     gh -->|PR review lane| csb
+    cc["ClawCode - exclusive OpenClaw cowork"] -.->|workflows + working agreement| biw
+    cc -.->|dispatch + report workflows| gh
   end
   app["Clowy Gateway AppImage"] -->|Control UI over SSH tunnel - 18799 stable - 18789 app fallback| ui["OpenClaw Gateway Control UI"]
   gw["OpenClaw Gateway - host agents main/edgar"] -->|serves| ui
@@ -130,6 +132,10 @@ The Clowy Gateway AppImage is a thin desktop client for the Gateway Control UI
 tunnel and 18789 the optional app tunnel — see below); it bundles no services.
 
 **DE:** Zwei unabhängige Pfade treffen sich am OpenClaw-Gateway: der verschlüsselte Envelope-Pfad (OC_CHAT ↔ OC_CHAT_RELAY ↔ OPENCLAW_OC_CHAT, content-blind, plus Muse-Phone-Relay-Ast mit Muse_Bridge und Opt-in-Accessibility) und die MCP-Tool-Ebene in beide Richtungen (`openclaw mcp serve` und `openwork-ui-mcp`, jeweils MCP-stdio über SSH, keine offenen Ports; die Desktop-Bridge bleibt Loopback mit Token). Die Clowy Gateway AppImage ist ein dünner Control-UI-Client (direkt oder SSH-Tunnel; 18799 = stabiler systemd-Tunnel, 18789 = optionaler App-Tunnel) und bündelt keine Dienste. Jeder Knoten ist ein existierendes Repo oder eine klar benannte Komponente. Dazu die Automatisierungs-Spur: Branch → Triage-Issue → menschlich freigegebener Copilot-Dispatch → Review und Merge nur durch Menschen. Dazu die Produktions-Spur (lokal, menschlich freigegeben): n8n-Workflows auf der Labor-VM treiben den seed-basierten .mmp-Generator und den lmms-render-Docker-Stack auf dem Host; ein lokales mistral:7b über den Ollama-Allowlist-Proxy liefert kreative Parameter; Ausgaben bleiben auf der NAS, bis ein Mensch freigibt.
+
+## ClawCode
+
+The cowork space behind this projects automation: the three workflows below - branch triage, Copilot dispatch and the dispatch report - live in **ClawCode**, together with the working agreement the agents follow, so tooling and rules stay in one place.
 
 ## Components
 
