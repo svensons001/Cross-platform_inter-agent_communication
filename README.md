@@ -65,8 +65,13 @@ flowchart LR
     gh -->|copilot-ready dispatch| csb["Clawsweeper_Copilot_Clowy dispatch + review"]
     csb -->|receipt PR + implementation PR| gh
     gh -->|PR review lane| csb
-    cc["ClawCode - exclusive OpenClaw cowork"] -.->|workflows + working agreement| biw
-    cc -.->|dispatch + report workflows| gh
+    subgraph CC["ClawCode - exclusive OpenClaw cowork"]
+      ccb["branch-issue.yml"] -->|calls the reusable workflow| biw
+      ccd["copilot-dispatch.yml"] -->|assigns Copilot on copilot-ready| csb
+      ccr["copilot-dispatch-report.yml"] -->|dispatch report| gh
+      ccw["working agreement - AGENTS / SOUL / USER"]
+      ccw -.->|rules the agents follow| gw
+    end
   end
   app["Clowy Gateway AppImage"] -->|Control UI over SSH tunnel - 18799 stable - 18789 app fallback| ui["OpenClaw Gateway Control UI"]
   gw["OpenClaw Gateway - host agents main/edgar"] -->|serves| ui
